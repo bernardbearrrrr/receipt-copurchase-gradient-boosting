@@ -1,0 +1,10 @@
+venv/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+catboost_info/
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep

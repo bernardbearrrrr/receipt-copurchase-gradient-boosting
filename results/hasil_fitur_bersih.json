@@ -1,0 +1,1484 @@
+{
+  "lengkap": true,
+  "protokol": {
+    "dasar": "Sama dengan run_journey_ensemble_experiment.py: 200 aturan lift tertinggi, puncak 100.000 baris, seed 42, split 85/15, grid ambang 0,30-0,65.",
+    "perubahan": "Lima fitur nota dihitung tanpa barang pasangan: ukuran nota, nilai nota, harga rata-rata, jumlah kelompok, confidence x ukuran. Baris label 0 tidak berubah.",
+    "bocor_bersih": "CatBoost dengan aturan dan rate ditambang pada riwayat ditambah bulan uji; baris latih tetap nota sebelum bulan uji; fitur nota bersih.",
+    "cek_ulang_lama": "CatBoost dengan fitur lama dilatih ulang tiap bulan dan dibandingkan dengan hasil_uji_3model.json.",
+    "fitur": [
+      "current_basket_size",
+      "hour_of_day",
+      "day_of_week",
+      "is_weekend",
+      "rule_confidence",
+      "rule_lift",
+      "antecedent_rate",
+      "interest_lift",
+      "basket_total_value",
+      "basket_avg_price",
+      "unique_group_count",
+      "consequent_rate",
+      "is_seasonal_rule",
+      "conf_x_basket_size"
+    ]
+  },
+  "rata_rata_april_november": {
+    "bersih": {
+      "CatBoost": {
+        "ambang": 0.5325,
+        "akurasi": 0.7355514751873993,
+        "akurasi_mayoritas": 0.8124212377108272,
+        "precision_positif": 0.3622427664504103,
+        "recall_positif": 0.5367100914296988,
+        "f1_positif": 0.4318797999668631,
+        "f1_macro": 0.6296572103917484,
+        "auc": 0.716179464155652,
+        "bulan": 8
+      },
+      "LightGBM": {
+        "ambang": 0.505,
+        "akurasi": 0.7123055089430048,
+        "akurasi_mayoritas": 0.8124212377108272,
+        "precision_positif": 0.3412623765793652,
+        "recall_positif": 0.5700518566056054,
+        "f1_positif": 0.4260228727469563,
+        "f1_macro": 0.6168857196916748,
+        "auc": 0.7124414062465675,
+        "bulan": 8
+      },
+      "XGBoost": {
+        "ambang": 0.5037499999999999,
+        "akurasi": 0.7124069300420706,
+        "akurasi_mayoritas": 0.8124212377108272,
+        "precision_positif": 0.3413077880557345,
+        "recall_positif": 0.5648907655414369,
+        "f1_positif": 0.42425109723366344,
+        "f1_macro": 0.6160342453718346,
+        "auc": 0.7095767217196962,
+        "bulan": 8
+      }
+    },
+    "bocor_bersih": {
+      "CatBoost": {
+        "ambang": 0.535,
+        "akurasi": 0.7317461262701532,
+        "akurasi_mayoritas": 0.8070074565505846,
+        "precision_positif": 0.3684618501372784,
+        "recall_positif": 0.539491986157819,
+        "f1_positif": 0.4361553742893494,
+        "f1_macro": 0.6299596284801923,
+        "auc": 0.7151852401477532,
+        "bulan": 8
+      }
+    },
+    "lama_ulang": {
+      "CatBoost": {
+        "ambang": 0.5337500000000001,
+        "akurasi": 0.7411774062582791,
+        "akurasi_mayoritas": 0.8124212377108272,
+        "precision_positif": 0.37480066787689414,
+        "recall_positif": 0.5594639492741054,
+        "f1_positif": 0.44749319203640586,
+        "f1_macro": 0.6390580861149198,
+        "auc": 0.7373764046950585,
+        "bulan": 8
+      }
+    },
+    "confidence": {
+      "rule_confidence": {
+        "ambang": 0.3,
+        "akurasi": 0.770734342086473,
+        "akurasi_mayoritas": 0.8124212377108272,
+        "precision_positif": 0.39601549820855597,
+        "recall_positif": 0.4237180070820942,
+        "f1_positif": 0.40883714685520645,
+        "f1_macro": 0.6332985251153058,
+        "auc": 0.6882098977916651,
+        "bulan": 8
+      }
+    }
+  },
+  "bulanan": [
+    {
+      "bulan": "2023-01",
+      "catatan": "Tabel musim memakai awal 2022, saat notasinya masih sedikit.",
+      "baris_uji": 22798,
+      "bobot_positif": 3.889272361230946,
+      "bersih": [
+        {
+          "model": "XGBoost",
+          "f1_validasi": 0.4646078163432632,
+          "ambang": 0.53,
+          "akurasi": 0.7205895253969646,
+          "akurasi_mayoritas": 0.7928765681200105,
+          "precision_macro": 0.6195624028711522,
+          "recall_macro": 0.6506063766342476,
+          "f1_macro": 0.6271690753112344,
+          "precision_positif": 0.37635054021608644,
+          "recall_positif": 0.531130876747141,
+          "f1_positif": 0.4405410152819251,
+          "baris_uji": 22798,
+          "persen_positif": 0.20712343187998947,
+          "auc": 0.7044473571467602
+        },
+        {
+          "model": "LightGBM",
+          "f1_validasi": 0.46407382992748847,
+          "ambang": 0.52,
+          "akurasi": 0.715150451794017,
+          "akurasi_mayoritas": 0.7928765681200105,
+          "precision_macro": 0.6207393967645071,
+          "recall_macro": 0.6568764815205862,
+          "f1_macro": 0.6278903852552773,
+          "precision_positif": 0.374076179647527,
+          "recall_positif": 0.5573909360440491,
+          "f1_positif": 0.447695186256166,
+          "baris_uji": 22798,
+          "persen_positif": 0.20712343187998947,
+          "auc": 0.7071039834726716
+        },
+        {
+          "model": "CatBoost",
+          "f1_validasi": 0.4580921218223005,
+          "ambang": 0.51,
+          "akurasi": 0.7011141328186683,
+          "akurasi_mayoritas": 0.7928765681200105,
+          "precision_macro": 0.6172031426751379,
+          "recall_macro": 0.6589766545487878,
+          "f1_macro": 0.6218049814409655,
+          "precision_positif": 0.3630172865374542,
+          "recall_positif": 0.5870393900889453,
+          "f1_positif": 0.44861628095161027,
+          "baris_uji": 22798,
+          "persen_positif": 0.20712343187998947,
+          "auc": 0.7102515249510303
+        }
+      ],
+      "lama_ulang": [
+        {
+          "model": "CatBoost",
+          "f1_validasi": 0.46975345760673487,
+          "ambang": 0.5,
+          "akurasi": 0.6922098429686815,
+          "akurasi_mayoritas": 0.7928765681200105,
+          "precision_macro": 0.618282559270249,
+          "recall_macro": 0.6654083319344677,
+          "f1_macro": 0.6201630338268205,
+          "precision_positif": 0.35915060758561435,
+          "recall_positif": 0.6196526895383312,
+          "f1_positif": 0.45473618773797503,
+          "baris_uji": 22798,
+          "persen_positif": 0.20712343187998947,
+          "auc": 0.7310409416348255
+        }
+      ],
+      "confidence": [
+        {
+          "model": "rule_confidence",
+          "f1_validasi": null,
+          "ambang": 0.3,
+          "akurasi": 0.7513817001491359,
+          "akurasi_mayoritas": 0.7928765681200105,
+          "precision_macro": 0.629394575837823,
+          "recall_macro": 0.6373257756159484,
+          "f1_macro": 0.6329486702976436,
+          "precision_positif": 0.40772532188841204,
+          "recall_positif": 0.44260906395595084,
+          "f1_positif": 0.42445166531275386,
+          "baris_uji": 22798,
+          "persen_positif": 0.20712343187998947,
+          "auc": 0.687625903767977
+        }
+      ],
+      "bocor_bersih": [
+        {
+          "model": "CatBoost",
+          "f1_validasi": 0.4521602923900275,
+          "ambang": 0.53,
+          "akurasi": 0.7106057292805598,
+          "akurasi_mayoritas": 0.7884102339820687,
+          "precision_macro": 0.62171497935331,
+          "recall_macro": 0.6582131591093447,
+          "f1_macro": 0.6283284341503981,
+          "precision_positif": 0.3776310359059018,
+          "recall_positif": 0.5673832162050434,
+          "f1_positif": 0.4534566779549021,
+          "baris_uji": 22865,
+          "persen_positif": 0.21158976601793134,
+          "auc": 0.7101724887291267
+        }
+      ],
+      "diagnosis": {
+        "auc_ukuran_nota_lama": 0.6051912420418134,
+        "auc_ukuran_nota_bersih": 0.58740007834585,
+        "selisih_auc_catboost_lama_vs_terkunci": 0.0
+      }
+    },
+    {
+      "bulan": "2023-02",
+      "catatan": "Tabel musim memakai awal 2022, saat notasinya masih sedikit.",
+      "baris_uji": 20695,
+      "bobot_positif": 3.838617863038652,
+      "bersih": [
+        {
+          "model": "XGBoost",
+          "f1_validasi": 0.46449663507759925,
+          "ambang": 0.53,
+          "akurasi": 0.7313360715148587,
+          "akurasi_mayoritas": 0.7953128775066441,
+          "precision_macro": 0.624886514401094,
+          "recall_macro": 0.6540275687760717,
+          "f1_macro": 0.6332367505572074,
+          "precision_positif": 0.38498957609451007,
+          "recall_positif": 0.5231350330500472,
+          "f1_positif": 0.4435548438751001,
+          "baris_uji": 20695,
+          "persen_positif": 0.20468712249335588,
+          "auc": 0.7058995451598876
+        },
+        {
+          "model": "LightGBM",
+          "f1_validasi": 0.4615384615384615,
+          "ambang": 0.5,
+          "akurasi": 0.705291133123943,
+          "akurasi_mayoritas": 0.7953128775066441,
+          "precision_macro": 0.6172237681943769,
+          "recall_macro": 0.6585160017328663,
+          "f1_macro": 0.6225804052410675,
+          "precision_positif": 0.3624280017722641,
+          "recall_positif": 0.5793201133144475,
+          "f1_positif": 0.44589806486781136,
+          "baris_uji": 20695,
+          "persen_positif": 0.20468712249335588,
+          "auc": 0.7096252736863357
+        },
+        {
+          "model": "CatBoost",
+          "f1_validasi": 0.45336947147961065,
+          "ambang": 0.5,
+          "akurasi": 0.7012805025368446,
+          "akurasi_mayoritas": 0.7953128775066441,
+          "precision_macro": 0.6164489060602392,
+          "recall_macro": 0.6593255648094808,
+          "f1_macro": 0.6209077837062466,
+          "precision_positif": 0.3595959595959596,
+          "recall_positif": 0.5882908404154863,
+          "f1_positif": 0.44635500626903096,
+          "baris_uji": 20695,
+          "persen_positif": 0.20468712249335588,
+          "auc": 0.7124501745000497
+        }
+      ],
+      "lama_ulang": [
+        {
+          "model": "CatBoost",
+          "f1_validasi": 0.466683951257454,
+          "ambang": 0.52,
+          "akurasi": 0.7220584682290409,
+          "akurasi_mayoritas": 0.7953128775066441,
+          "precision_macro": 0.6295496134132932,
+          "recall_macro": 0.6709858089586618,
+          "f1_macro": 0.6375918739862478,
+          "precision_positif": 0.38280766852195425,
+          "recall_positif": 0.5845136921624173,
+          "f1_positif": 0.4626307922272048,
+          "baris_uji": 20695,
+          "persen_positif": 0.20468712249335588,
+          "auc": 0.7330634034345566
+        }
+      ],
+      "confidence": [
+        {
+          "model": "rule_confidence",
+          "f1_validasi": null,
+          "ambang": 0.3,
+          "akurasi": 0.7554964967383426,
+          "akurasi_mayoritas": 0.7953128775066441,
+          "precision_macro": 0.6351518048519902,
+          "recall_macro": 0.6466012263511569,
+          "f1_macro": 0.6400845616212796,
+          "precision_positif": 0.4130801687763713,
+          "recall_positif": 0.46222851746931065,
+          "f1_positif": 0.4362745098039215,
+          "baris_uji": 20695,
+          "persen_positif": 0.20468712249335588,
+          "auc": 0.6898125932403871
+        }
+      ],
+      "bocor_bersih": [
+        {
+          "model": "CatBoost",
+          "f1_validasi": 0.45003291639236337,
+          "ambang": 0.53,
+          "akurasi": 0.7218321474011592,
+          "akurasi_mayoritas": 0.7967579284670845,
+          "precision_macro": 0.6192275596974032,
+          "recall_macro": 0.6523786601770791,
+          "f1_macro": 0.6270031880964709,
+          "precision_positif": 0.37193943298969073,
+          "recall_positif": 0.5353582193368884,
+          "f1_positif": 0.43893166048854665,
+          "baris_uji": 21221,
+          "persen_positif": 0.2032420715329155,
+          "auc": 0.7048217763199719
+        }
+      ],
+      "diagnosis": {
+        "auc_ukuran_nota_lama": 0.6117062508200622,
+        "auc_ukuran_nota_bersih": 0.5945685005709384,
+        "selisih_auc_catboost_lama_vs_terkunci": 0.0
+      }
+    },
+    {
+      "bulan": "2023-03",
+      "catatan": "Tabel musim memakai awal 2022, saat notasinya masih sedikit.",
+      "baris_uji": 24856,
+      "bobot_positif": 3.9036575516326297,
+      "bersih": [
+        {
+          "model": "XGBoost",
+          "f1_validasi": 0.45111277819454865,
+          "ambang": 0.5,
+          "akurasi": 0.7033714193756034,
+          "akurasi_mayoritas": 0.7876971355004828,
+          "precision_macro": 0.6174979269025118,
+          "recall_macro": 0.6543898339949823,
+          "f1_macro": 0.6230276025546619,
+          "precision_positif": 0.3706811451135242,
+          "recall_positif": 0.5692628387341292,
+          "f1_positif": 0.4489948434347209,
+          "baris_uji": 24856,
+          "persen_positif": 0.2123028644995172,
+          "auc": 0.7054583693978255
+        },
+        {
+          "model": "LightGBM",
+          "f1_validasi": 0.44813166059624987,
+          "ambang": 0.53,
+          "akurasi": 0.7221596395236562,
+          "akurasi_mayoritas": 0.7876971355004828,
+          "precision_macro": 0.6228627290341772,
+          "recall_macro": 0.6511581777271911,
+          "f1_macro": 0.6304957597220243,
+          "precision_positif": 0.3868592860119461,
+          "recall_positif": 0.5277619859768808,
+          "f1_positif": 0.446457197819814,
+          "baris_uji": 24856,
+          "persen_positif": 0.2123028644995172,
+          "auc": 0.7081496620015819
+        },
+        {
+          "model": "CatBoost",
+          "f1_validasi": 0.4490375920423718,
+          "ambang": 0.52,
+          "akurasi": 0.7155214032829096,
+          "akurasi_mayoritas": 0.7876971355004828,
+          "precision_macro": 0.6233665692447135,
+          "recall_macro": 0.6573264653203099,
+          "f1_macro": 0.6306494079855596,
+          "precision_positif": 0.38295929018789143,
+          "recall_positif": 0.5561872275914346,
+          "f1_positif": 0.4535970945058342,
+          "baris_uji": 24856,
+          "persen_positif": 0.2123028644995172,
+          "auc": 0.7126852633766054
+        }
+      ],
+      "lama_ulang": [
+        {
+          "model": "CatBoost",
+          "f1_validasi": 0.45664947835471875,
+          "ambang": 0.5,
+          "akurasi": 0.7046990666237528,
+          "akurasi_mayoritas": 0.7876971355004828,
+          "precision_macro": 0.627825129260714,
+          "recall_macro": 0.6727435232895582,
+          "f1_macro": 0.6327464064882975,
+          "precision_positif": 0.37973650460533986,
+          "recall_positif": 0.6172067462573432,
+          "f1_positif": 0.47018911505702327,
+          "baris_uji": 24856,
+          "persen_positif": 0.2123028644995172,
+          "auc": 0.7360224607851247
+        }
+      ],
+      "confidence": [
+        {
+          "model": "rule_confidence",
+          "f1_validasi": null,
+          "ambang": 0.3,
+          "akurasi": 0.7548680399098809,
+          "akurasi_mayoritas": 0.7876971355004828,
+          "precision_macro": 0.6342008770403773,
+          "recall_macro": 0.6349603487309707,
+          "f1_macro": 0.6345769675400414,
+          "precision_positif": 0.423279428356525,
+          "recall_positif": 0.42656812582906956,
+          "f1_positif": 0.4249174138744691,
+          "baris_uji": 24856,
+          "persen_positif": 0.2123028644995172,
+          "auc": 0.6828108169288711
+        }
+      ],
+      "bocor_bersih": [
+        {
+          "model": "CatBoost",
+          "f1_validasi": 0.4389100498095517,
+          "ambang": 0.56,
+          "akurasi": 0.7378544517152489,
+          "akurasi_mayoritas": 0.7839381320642475,
+          "precision_macro": 0.6308345890104287,
+          "recall_macro": 0.6475829704604903,
+          "f1_macro": 0.637207088592412,
+          "precision_positif": 0.41042244835029296,
+          "recall_positif": 0.48861967694566816,
+          "f1_positif": 0.4461203284732697,
+          "baris_uji": 25215,
+          "persen_positif": 0.21606186793575252,
+          "auc": 0.7052522106475831
+        }
+      ],
+      "diagnosis": {
+        "auc_ukuran_nota_lama": 0.6098988792730138,
+        "auc_ukuran_nota_bersih": 0.5924942030887186,
+        "selisih_auc_catboost_lama_vs_terkunci": 0.0
+      }
+    },
+    {
+      "bulan": "2023-04",
+      "catatan": "",
+      "baris_uji": 22836,
+      "bobot_positif": 3.967855055523086,
+      "bersih": [
+        {
+          "model": "XGBoost",
+          "f1_validasi": 0.4493781239102638,
+          "ambang": 0.47,
+          "akurasi": 0.6770888071466106,
+          "akurasi_mayoritas": 0.7912506568575933,
+          "precision_macro": 0.6022916744728835,
+          "recall_macro": 0.6422116729587138,
+          "f1_macro": 0.6021670423296359,
+          "precision_positif": 0.3402377742370388,
+          "recall_positif": 0.5823368995175162,
+          "f1_positif": 0.42952189385734174,
+          "baris_uji": 22836,
+          "persen_positif": 0.20874934314240673,
+          "auc": 0.6923335207486051
+        },
+        {
+          "model": "LightGBM",
+          "f1_validasi": 0.453301448120101,
+          "ambang": 0.52,
+          "akurasi": 0.7150113855316167,
+          "akurasi_mayoritas": 0.7912506568575933,
+          "precision_macro": 0.6123820902916783,
+          "recall_macro": 0.6399991209140572,
+          "f1_macro": 0.6192135269684156,
+          "precision_positif": 0.36840513983371126,
+          "recall_positif": 0.5112229913992029,
+          "f1_positif": 0.42821999648567916,
+          "baris_uji": 22836,
+          "persen_positif": 0.20874934314240673,
+          "auc": 0.6977380011125105
+        },
+        {
+          "model": "CatBoost",
+          "f1_validasi": 0.44958807375441345,
+          "ambang": 0.52,
+          "akurasi": 0.7146172709756525,
+          "akurasi_mayoritas": 0.7912506568575933,
+          "precision_macro": 0.6141382396778207,
+          "recall_macro": 0.6435336628791088,
+          "f1_macro": 0.6210557244348817,
+          "precision_positif": 0.3698304076167807,
+          "recall_positif": 0.5215019928676317,
+          "f1_positif": 0.4327617721298634,
+          "baris_uji": 22836,
+          "persen_positif": 0.20874934314240673,
+          "auc": 0.6995881333753557
+        }
+      ],
+      "lama_ulang": [
+        {
+          "model": "CatBoost",
+          "f1_validasi": 0.465841711781387,
+          "ambang": 0.52,
+          "akurasi": 0.721317218427045,
+          "akurasi_mayoritas": 0.7912506568575933,
+          "precision_macro": 0.6246263812316178,
+          "recall_macro": 0.6583460346275576,
+          "f1_macro": 0.632508040892751,
+          "precision_positif": 0.3833114131228993,
+          "recall_positif": 0.5502412418711978,
+          "f1_positif": 0.45185185185185184,
+          "baris_uji": 22836,
+          "persen_positif": 0.20874934314240673,
+          "auc": 0.7234213932019188
+        }
+      ],
+      "confidence": [
+        {
+          "model": "rule_confidence",
+          "f1_validasi": null,
+          "ambang": 0.3,
+          "akurasi": 0.7554300227710632,
+          "akurasi_mayoritas": 0.7912506568575933,
+          "precision_macro": 0.6222566977345991,
+          "recall_macro": 0.6145774983742657,
+          "f1_macro": 0.6180036637474542,
+          "precision_positif": 0.4064501372369625,
+          "recall_positif": 0.3727711348856723,
+          "f1_positif": 0.3888828099354415,
+          "baris_uji": 22836,
+          "persen_positif": 0.20874934314240673,
+          "auc": 0.6682016480121541
+        }
+      ],
+      "bocor_bersih": [
+        {
+          "model": "CatBoost",
+          "f1_validasi": 0.4374458249060965,
+          "ambang": 0.55,
+          "akurasi": 0.7340471092077088,
+          "akurasi_mayoritas": 0.7886081370449679,
+          "precision_macro": 0.6234490462025506,
+          "recall_macro": 0.6419420565424905,
+          "f1_macro": 0.6301002988676628,
+          "precision_positif": 0.394466534128562,
+          "recall_positif": 0.4823743922204214,
+          "f1_positif": 0.43401385344513305,
+          "baris_uji": 23350,
+          "persen_positif": 0.21139186295503212,
+          "auc": 0.6990975526161389
+        }
+      ],
+      "diagnosis": {
+        "auc_ukuran_nota_lama": 0.6112601969818909,
+        "auc_ukuran_nota_bersih": 0.5931554150225454,
+        "selisih_auc_catboost_lama_vs_terkunci": 0.0
+      }
+    },
+    {
+      "bulan": "2023-05",
+      "catatan": "",
+      "baris_uji": 23779,
+      "bobot_positif": 3.957135358954919,
+      "bersih": [
+        {
+          "model": "XGBoost",
+          "f1_validasi": 0.44380252100840334,
+          "ambang": 0.51,
+          "akurasi": 0.7173556499432272,
+          "akurasi_mayoritas": 0.803566171832289,
+          "precision_macro": 0.616240909785743,
+          "recall_macro": 0.6558274463912148,
+          "f1_macro": 0.6233836014400592,
+          "precision_positif": 0.3582295988934993,
+          "recall_positif": 0.5544851209591094,
+          "f1_positif": 0.4352575413830771,
+          "baris_uji": 23779,
+          "persen_positif": 0.19643382816771102,
+          "auc": 0.7081160924749724
+        },
+        {
+          "model": "LightGBM",
+          "f1_validasi": 0.4414957780458384,
+          "ambang": 0.49,
+          "akurasi": 0.691997140333908,
+          "akurasi_mayoritas": 0.803566171832289,
+          "precision_macro": 0.6090740151487815,
+          "recall_macro": 0.6564666260363127,
+          "f1_macro": 0.610652393235874,
+          "precision_positif": 0.3389974511469839,
+          "recall_positif": 0.5979447655748233,
+          "f1_positif": 0.43268783888458556,
+          "baris_uji": 23779,
+          "persen_positif": 0.19643382816771102,
+          "auc": 0.7100440791835673
+        },
+        {
+          "model": "CatBoost",
+          "f1_validasi": 0.4409668855665782,
+          "ambang": 0.54,
+          "akurasi": 0.738929307372051,
+          "akurasi_mayoritas": 0.803566171832289,
+          "precision_macro": 0.6270294635828616,
+          "recall_macro": 0.6594650977595626,
+          "f1_macro": 0.6362678226510687,
+          "precision_positif": 0.3813127413127413,
+          "recall_positif": 0.5285806037251124,
+          "f1_positif": 0.4430288892876368,
+          "baris_uji": 23779,
+          "persen_positif": 0.19643382816771102,
+          "auc": 0.7118824447247248
+        }
+      ],
+      "lama_ulang": [
+        {
+          "model": "CatBoost",
+          "f1_validasi": 0.4544459644322845,
+          "ambang": 0.54,
+          "akurasi": 0.7410320030278817,
+          "akurasi_mayoritas": 0.803566171832289,
+          "precision_macro": 0.6331630081068269,
+          "recall_macro": 0.6699933609302442,
+          "f1_macro": 0.6431241740102653,
+          "precision_positif": 0.388245904103412,
+          "recall_positif": 0.5529865125240848,
+          "f1_positif": 0.45619922288943837,
+          "baris_uji": 23779,
+          "persen_positif": 0.19643382816771102,
+          "auc": 0.7350825068220319
+        }
+      ],
+      "confidence": [
+        {
+          "model": "rule_confidence",
+          "f1_validasi": null,
+          "ambang": 0.3,
+          "akurasi": 0.7666428361159006,
+          "akurasi_mayoritas": 0.803566171832289,
+          "precision_macro": 0.6305041202732994,
+          "recall_macro": 0.6306096307652718,
+          "f1_macro": 0.6305568100649355,
+          "precision_positif": 0.4061163387510693,
+          "recall_positif": 0.40655105973025046,
+          "f1_positif": 0.40633358296779715,
+          "baris_uji": 23779,
+          "persen_positif": 0.19643382816771102,
+          "auc": 0.6882709532362372
+        }
+      ],
+      "bocor_bersih": [
+        {
+          "model": "CatBoost",
+          "f1_validasi": 0.4455137277101614,
+          "ambang": 0.55,
+          "akurasi": 0.7394413314376516,
+          "akurasi_mayoritas": 0.8010788659362716,
+          "precision_macro": 0.6282559166048627,
+          "recall_macro": 0.6588117522284054,
+          "f1_macro": 0.6373339145409418,
+          "precision_positif": 0.38605442176870747,
+          "recall_positif": 0.5249106579777171,
+          "f1_positif": 0.44489977728285074,
+          "baris_uji": 23914,
+          "persen_positif": 0.19892113406372836,
+          "auc": 0.713759835155658
+        }
+      ],
+      "diagnosis": {
+        "auc_ukuran_nota_lama": 0.6084278540302771,
+        "auc_ukuran_nota_bersih": 0.5913410725956328,
+        "selisih_auc_catboost_lama_vs_terkunci": 0.0
+      }
+    },
+    {
+      "bulan": "2023-06",
+      "catatan": "",
+      "baris_uji": 21690,
+      "bobot_positif": 3.9574244721801004,
+      "bersih": [
+        {
+          "model": "XGBoost",
+          "f1_validasi": 0.447799827437446,
+          "ambang": 0.55,
+          "akurasi": 0.7377132319041033,
+          "akurasi_mayoritas": 0.8077916090364223,
+          "precision_macro": 0.6182774170518043,
+          "recall_macro": 0.6475490008912171,
+          "f1_macro": 0.626838310191558,
+          "precision_positif": 0.3666198666198666,
+          "recall_positif": 0.5010793955384985,
+          "f1_positif": 0.42343164082294515,
+          "baris_uji": 21690,
+          "persen_positif": 0.1922083909635777,
+          "auc": 0.7105509505510771
+        },
+        {
+          "model": "LightGBM",
+          "f1_validasi": 0.44579207920792074,
+          "ambang": 0.5,
+          "akurasi": 0.6966804979253112,
+          "akurasi_mayoritas": 0.8077916090364223,
+          "precision_macro": 0.6069742816162864,
+          "recall_macro": 0.6535910120342311,
+          "f1_macro": 0.6095758073462212,
+          "precision_positif": 0.3343870258383727,
+          "recall_positif": 0.5835931878148237,
+          "f1_positif": 0.4251638269986894,
+          "baris_uji": 21690,
+          "persen_positif": 0.1922083909635777,
+          "auc": 0.7092931582536142
+        },
+        {
+          "model": "CatBoost",
+          "f1_validasi": 0.4439172268353763,
+          "ambang": 0.53,
+          "akurasi": 0.7179806362378977,
+          "akurasi_mayoritas": 0.8077916090364223,
+          "precision_macro": 0.6131480716870308,
+          "recall_macro": 0.6531572386240716,
+          "f1_macro": 0.6202111902931785,
+          "precision_positif": 0.3505217925107428,
+          "recall_positif": 0.5478532022067643,
+          "f1_positif": 0.42751520823584466,
+          "baris_uji": 21690,
+          "persen_positif": 0.1922083909635777,
+          "auc": 0.7131687734236444
+        }
+      ],
+      "lama_ulang": [
+        {
+          "model": "CatBoost",
+          "f1_validasi": 0.45553612269608507,
+          "ambang": 0.54,
+          "akurasi": 0.7341171046565237,
+          "akurasi_mayoritas": 0.8077916090364223,
+          "precision_macro": 0.6262168760892244,
+          "recall_macro": 0.6666182878459017,
+          "f1_macro": 0.6355723819681652,
+          "precision_positif": 0.3719961550785005,
+          "recall_positif": 0.5569680978651955,
+          "f1_positif": 0.44606666026318315,
+          "baris_uji": 21690,
+          "persen_positif": 0.1922083909635777,
+          "auc": 0.7352832154305216
+        }
+      ],
+      "confidence": [
+        {
+          "model": "rule_confidence",
+          "f1_validasi": null,
+          "ambang": 0.3,
+          "akurasi": 0.7654679575841401,
+          "akurasi_mayoritas": 0.8077916090364223,
+          "precision_macro": 0.631438793170662,
+          "recall_macro": 0.6408741200242059,
+          "f1_macro": 0.635648516916305,
+          "precision_positif": 0.39965019676432006,
+          "recall_positif": 0.43847445430558885,
+          "f1_positif": 0.4181631019100994,
+          "baris_uji": 21690,
+          "persen_positif": 0.1922083909635777,
+          "auc": 0.6819174972420102
+        }
+      ],
+      "bocor_bersih": [
+        {
+          "model": "CatBoost",
+          "f1_validasi": 0.4531207038768216,
+          "ambang": 0.54,
+          "akurasi": 0.7291732801233504,
+          "akurasi_mayoritas": 0.803818420933291,
+          "precision_macro": 0.6195329048274701,
+          "recall_macro": 0.653561696358881,
+          "f1_macro": 0.6279706396183218,
+          "precision_positif": 0.36776992287917737,
+          "recall_positif": 0.529126213592233,
+          "f1_positif": 0.43393364928909955,
+          "baris_uji": 22051,
+          "persen_positif": 0.196181579066709,
+          "auc": 0.714027199333319
+        }
+      ],
+      "diagnosis": {
+        "auc_ukuran_nota_lama": 0.6134244430447299,
+        "auc_ukuran_nota_bersih": 0.596312735720117,
+        "selisih_auc_catboost_lama_vs_terkunci": 0.0
+      }
+    },
+    {
+      "bulan": "2023-07",
+      "catatan": "",
+      "baris_uji": 20198,
+      "bobot_positif": 3.9594492094054496,
+      "bersih": [
+        {
+          "model": "XGBoost",
+          "f1_validasi": 0.4349080418319509,
+          "ambang": 0.48,
+          "akurasi": 0.6980394098425586,
+          "akurasi_mayoritas": 0.8221606099613823,
+          "precision_macro": 0.6055462639924905,
+          "recall_macro": 0.6618920711031808,
+          "f1_macro": 0.606373040076871,
+          "precision_positif": 0.3172474121592069,
+          "recall_positif": 0.6057906458797327,
+          "f1_positif": 0.4164194813893407,
+          "baris_uji": 20198,
+          "persen_positif": 0.17783939003861768,
+          "auc": 0.7189116043869619
+        },
+        {
+          "model": "LightGBM",
+          "f1_validasi": 0.43815283122594834,
+          "ambang": 0.53,
+          "akurasi": 0.7446776908604812,
+          "akurasi_mayoritas": 0.8221606099613823,
+          "precision_macro": 0.6197724480436474,
+          "recall_macro": 0.6596014112751261,
+          "f1_macro": 0.629812950549699,
+          "precision_positif": 0.353874883286648,
+          "recall_positif": 0.5275612472160356,
+          "f1_positif": 0.42360567788085385,
+          "baris_uji": 20198,
+          "persen_positif": 0.17783939003861768,
+          "auc": 0.7196574791707293
+        },
+        {
+          "model": "CatBoost",
+          "f1_validasi": 0.43688135593220345,
+          "ambang": 0.53,
+          "akurasi": 0.7473512228933558,
+          "akurasi_mayoritas": 0.8221606099613823,
+          "precision_macro": 0.6238314955723836,
+          "recall_macro": 0.6654817857714777,
+          "f1_macro": 0.6343902295622942,
+          "precision_positif": 0.3595463840862614,
+          "recall_positif": 0.5384187082405345,
+          "f1_positif": 0.4311670939694571,
+          "baris_uji": 20198,
+          "persen_positif": 0.17783939003861768,
+          "auc": 0.7240463974837227
+        }
+      ],
+      "lama_ulang": [
+        {
+          "model": "CatBoost",
+          "f1_validasi": 0.4520412487639497,
+          "ambang": 0.55,
+          "akurasi": 0.7642835924348945,
+          "akurasi_mayoritas": 0.8221606099613823,
+          "precision_macro": 0.6360267221173149,
+          "recall_macro": 0.672942964506617,
+          "f1_macro": 0.6476416134848783,
+          "precision_positif": 0.3827482447342026,
+          "recall_positif": 0.5311804008908686,
+          "f1_positif": 0.44491080797481636,
+          "baris_uji": 20198,
+          "persen_positif": 0.17783939003861768,
+          "auc": 0.7456319454931765
+        }
+      ],
+      "confidence": [
+        {
+          "model": "rule_confidence",
+          "f1_validasi": null,
+          "ambang": 0.3,
+          "akurasi": 0.7859689078126547,
+          "akurasi_mayoritas": 0.8221606099613823,
+          "precision_macro": 0.6401065863917731,
+          "recall_macro": 0.6475135976021762,
+          "f1_macro": 0.643554396795123,
+          "precision_positif": 0.4047929148215681,
+          "recall_positif": 0.43262806236080176,
+          "f1_positif": 0.4182478805006055,
+          "baris_uji": 20198,
+          "persen_positif": 0.17783939003861768,
+          "auc": 0.6989586471146958
+        }
+      ],
+      "bocor_bersih": [
+        {
+          "model": "CatBoost",
+          "f1_validasi": 0.4381625441696113,
+          "ambang": 0.5,
+          "akurasi": 0.713920691857894,
+          "akurasi_mayoritas": 0.8135226770183284,
+          "precision_macro": 0.6175161065797868,
+          "recall_macro": 0.6693060498787045,
+          "f1_macro": 0.6231237317224578,
+          "precision_positif": 0.34566773260240596,
+          "recall_positif": 0.5981554677206851,
+          "f1_positif": 0.4381393553368075,
+          "baris_uji": 20351,
+          "persen_positif": 0.18647732298167166,
+          "auc": 0.7253914291289418
+        }
+      ],
+      "diagnosis": {
+        "auc_ukuran_nota_lama": 0.6072647169550169,
+        "auc_ukuran_nota_bersih": 0.590335930247124,
+        "selisih_auc_catboost_lama_vs_terkunci": 0.0
+      }
+    },
+    {
+      "bulan": "2023-08",
+      "catatan": "",
+      "baris_uji": 20576,
+      "bobot_positif": 3.905921736119127,
+      "bersih": [
+        {
+          "model": "XGBoost",
+          "f1_validasi": 0.4444720188609008,
+          "ambang": 0.49,
+          "akurasi": 0.7000388802488335,
+          "akurasi_mayoritas": 0.8152702177293935,
+          "precision_macro": 0.6091687592005983,
+          "recall_macro": 0.6621060658992006,
+          "f1_macro": 0.6113770116334858,
+          "precision_positif": 0.3293507989060026,
+          "recall_positif": 0.6019468560905025,
+          "f1_positif": 0.4257536285820618,
+          "baris_uji": 20576,
+          "persen_positif": 0.18472978227060652,
+          "auc": 0.7185863709095299
+        },
+        {
+          "model": "LightGBM",
+          "f1_validasi": 0.4429184549356223,
+          "ambang": 0.49,
+          "akurasi": 0.6970256609642301,
+          "akurasi_mayoritas": 0.8152702177293935,
+          "precision_macro": 0.6084719512545477,
+          "recall_macro": 0.6621911011730774,
+          "f1_macro": 0.6098082206502136,
+          "precision_positif": 0.3273733503618561,
+          "recall_positif": 0.6069455406471981,
+          "f1_positif": 0.4253318584070796,
+          "baris_uji": 20576,
+          "persen_positif": 0.18472978227060652,
+          "auc": 0.7210176316452923
+        },
+        {
+          "model": "CatBoost",
+          "f1_validasi": 0.44295661489019816,
+          "ambang": 0.53,
+          "akurasi": 0.7301710730948678,
+          "akurasi_mayoritas": 0.8152702177293935,
+          "precision_macro": 0.61925358850404,
+          "recall_macro": 0.6633922126540549,
+          "f1_macro": 0.6279305893113198,
+          "precision_positif": 0.35381532810151944,
+          "recall_positif": 0.5574848724019995,
+          "f1_positif": 0.43289070480081715,
+          "baris_uji": 20576,
+          "persen_positif": 0.18472978227060652,
+          "auc": 0.7243097294578138
+        }
+      ],
+      "lama_ulang": [
+        {
+          "model": "CatBoost",
+          "f1_validasi": 0.45646506777893636,
+          "ambang": 0.52,
+          "akurasi": 0.7305598755832037,
+          "akurasi_mayoritas": 0.8152702177293935,
+          "precision_macro": 0.6279301943201144,
+          "recall_macro": 0.6807226586775541,
+          "f1_macro": 0.6367114233650197,
+          "precision_positif": 0.36203894253601393,
+          "recall_positif": 0.6016837674296238,
+          "f1_positif": 0.45206562561771096,
+          "baris_uji": 20576,
+          "persen_positif": 0.18472978227060652,
+          "auc": 0.7455250422372965
+        }
+      ],
+      "confidence": [
+        {
+          "model": "rule_confidence",
+          "f1_validasi": null,
+          "ambang": 0.3,
+          "akurasi": 0.7735711508553654,
+          "akurasi_mayoritas": 0.8152702177293935,
+          "precision_macro": 0.632289017282511,
+          "recall_macro": 0.6409714519396613,
+          "f1_macro": 0.6362276775481336,
+          "precision_positif": 0.3961761858664085,
+          "recall_positif": 0.4306761378584583,
+          "f1_positif": 0.4127064162359763,
+          "baris_uji": 20576,
+          "persen_positif": 0.18472978227060652,
+          "auc": 0.6992278210573656
+        }
+      ],
+      "bocor_bersih": [
+        {
+          "model": "CatBoost",
+          "f1_validasi": 0.45869622591712855,
+          "ambang": 0.53,
+          "akurasi": 0.7238826558764024,
+          "akurasi_mayoritas": 0.8031543130402795,
+          "precision_macro": 0.6215735383901225,
+          "recall_macro": 0.6611109504094128,
+          "f1_macro": 0.6296772522947348,
+          "precision_positif": 0.3673437980917205,
+          "recall_positif": 0.5575800046718057,
+          "f1_positif": 0.44289822803599593,
+          "baris_uji": 21748,
+          "persen_positif": 0.19684568695972043,
+          "auc": 0.720640384811071
+        }
+      ],
+      "diagnosis": {
+        "auc_ukuran_nota_lama": 0.6183134174040794,
+        "auc_ukuran_nota_bersih": 0.6022255497121903,
+        "selisih_auc_catboost_lama_vs_terkunci": 0.0
+      }
+    },
+    {
+      "bulan": "2023-09",
+      "catatan": "",
+      "baris_uji": 19992,
+      "bobot_positif": 3.8317417007730787,
+      "bersih": [
+        {
+          "model": "XGBoost",
+          "f1_validasi": 0.44974321349963314,
+          "ambang": 0.49,
+          "akurasi": 0.7115346138455382,
+          "akurasi_mayoritas": 0.8204781912765106,
+          "precision_macro": 0.607046181328228,
+          "recall_macro": 0.6564983449143438,
+          "f1_macro": 0.6119141794054258,
+          "precision_positif": 0.32642652215492507,
+          "recall_positif": 0.5706324881582614,
+          "f1_positif": 0.41528946567981345,
+          "baris_uji": 19992,
+          "persen_positif": 0.17952180872348938,
+          "auc": 0.7036422500984238
+        },
+        {
+          "model": "LightGBM",
+          "f1_validasi": 0.44990319457889644,
+          "ambang": 0.49,
+          "akurasi": 0.709983993597439,
+          "akurasi_mayoritas": 0.8204781912765106,
+          "precision_macro": 0.6080740251156642,
+          "recall_macro": 0.6593625278401951,
+          "f1_macro": 0.6124836352909114,
+          "precision_positif": 0.3267450980392157,
+          "recall_positif": 0.5803845082195598,
+          "f1_positif": 0.41810517864311525,
+          "baris_uji": 19992,
+          "persen_positif": 0.17952180872348938,
+          "auc": 0.7046939422001566
+        },
+        {
+          "model": "CatBoost",
+          "f1_validasi": 0.4502127659574468,
+          "ambang": 0.55,
+          "akurasi": 0.7581532613045218,
+          "akurasi_mayoritas": 0.8204781912765106,
+          "precision_macro": 0.6227359882531559,
+          "recall_macro": 0.6497549352800875,
+          "f1_macro": 0.6319433686389608,
+          "precision_positif": 0.36733390119250425,
+          "recall_positif": 0.48063527444970744,
+          "f1_positif": 0.41641520820760414,
+          "baris_uji": 19992,
+          "persen_positif": 0.17952180872348938,
+          "auc": 0.7084957530500872
+        }
+      ],
+      "lama_ulang": [
+        {
+          "model": "CatBoost",
+          "f1_validasi": 0.4651226909291425,
+          "ambang": 0.54,
+          "akurasi": 0.761654661864746,
+          "akurasi_mayoritas": 0.8204781912765106,
+          "precision_macro": 0.6328843054947678,
+          "recall_macro": 0.6670163870390005,
+          "f1_macro": 0.6438183248624825,
+          "precision_positif": 0.3800978792822186,
+          "recall_positif": 0.5193647255502926,
+          "f1_positif": 0.43894972330154247,
+          "baris_uji": 19992,
+          "persen_positif": 0.17952180872348938,
+          "auc": 0.7302490402344528
+        }
+      ],
+      "confidence": [
+        {
+          "model": "rule_confidence",
+          "f1_validasi": null,
+          "ambang": 0.3,
+          "akurasi": 0.7678071228491397,
+          "akurasi_mayoritas": 0.8204781912765106,
+          "precision_macro": 0.618574885178455,
+          "recall_macro": 0.6293005783368056,
+          "f1_macro": 0.6232374879082454,
+          "precision_positif": 0.3689972630007465,
+          "recall_positif": 0.41320702145444416,
+          "f1_positif": 0.3898527865404837,
+          "baris_uji": 19992,
+          "persen_positif": 0.17952180872348938,
+          "auc": 0.6785799381885966
+        }
+      ],
+      "bocor_bersih": [
+        {
+          "model": "CatBoost",
+          "f1_validasi": 0.4493041749502982,
+          "ambang": 0.53,
+          "akurasi": 0.7390510047894139,
+          "akurasi_mayoritas": 0.8179528958672789,
+          "precision_macro": 0.6172160614603908,
+          "recall_macro": 0.6548255286175857,
+          "f1_macro": 0.6265520711075532,
+          "precision_positif": 0.353394495412844,
+          "recall_positif": 0.5223759153783564,
+          "f1_positif": 0.42158257633796653,
+          "baris_uji": 20253,
+          "persen_positif": 0.18204710413272107,
+          "auc": 0.707463838296083
+        }
+      ],
+      "diagnosis": {
+        "auc_ukuran_nota_lama": 0.6106442907006169,
+        "auc_ukuran_nota_bersih": 0.5937120198350385,
+        "selisih_auc_catboost_lama_vs_terkunci": 0.0
+      }
+    },
+    {
+      "bulan": "2023-10",
+      "catatan": "",
+      "baris_uji": 24350,
+      "bobot_positif": 3.9223998146861248,
+      "bersih": [
+        {
+          "model": "XGBoost",
+          "f1_validasi": 0.44469273743016763,
+          "ambang": 0.49,
+          "akurasi": 0.702299794661191,
+          "akurasi_mayoritas": 0.8157700205338809,
+          "precision_macro": 0.6056641609265635,
+          "recall_macro": 0.6547112204273051,
+          "f1_macro": 0.6088274017580548,
+          "precision_positif": 0.3264665243059917,
+          "recall_positif": 0.5793580026749888,
+          "f1_positif": 0.4176106692375673,
+          "baris_uji": 24350,
+          "persen_positif": 0.1842299794661191,
+          "auc": 0.7034805412875319
+        },
+        {
+          "model": "LightGBM",
+          "f1_validasi": 0.45186640471512773,
+          "ambang": 0.51,
+          "akurasi": 0.724312114989733,
+          "akurasi_mayoritas": 0.8157700205338809,
+          "precision_macro": 0.6142695397338861,
+          "recall_macro": 0.6582799932092847,
+          "f1_macro": 0.6219833701594648,
+          "precision_positif": 0.34523974982626826,
+          "recall_positif": 0.5537226928221133,
+          "f1_positif": 0.42530605256399284,
+          "baris_uji": 24350,
+          "persen_positif": 0.1842299794661191,
+          "auc": 0.7107559166487263
+        },
+        {
+          "model": "CatBoost",
+          "f1_validasi": 0.4466619817287421,
+          "ambang": 0.54,
+          "akurasi": 0.746652977412731,
+          "akurasi_mayoritas": 0.8157700205338809,
+          "precision_macro": 0.6248496362353918,
+          "recall_macro": 0.6608421214324279,
+          "f1_macro": 0.6349168815706617,
+          "precision_positif": 0.3683716564992961,
+          "recall_positif": 0.5249665626393223,
+          "f1_positif": 0.4329442044305543,
+          "baris_uji": 24350,
+          "persen_positif": 0.1842299794661191,
+          "auc": 0.7166304544554329
+        }
+      ],
+      "lama_ulang": [
+        {
+          "model": "CatBoost",
+          "f1_validasi": 0.4583151462243562,
+          "ambang": 0.56,
+          "akurasi": 0.7637782340862423,
+          "akurasi_mayoritas": 0.8157700205338809,
+          "precision_macro": 0.6382358418713582,
+          "recall_macro": 0.6695264759795948,
+          "f1_macro": 0.648861705946887,
+          "precision_positif": 0.39332659251769464,
+          "recall_positif": 0.5202853321444494,
+          "f1_positif": 0.4479846449136276,
+          "baris_uji": 24350,
+          "persen_positif": 0.1842299794661191,
+          "auc": 0.7362099952436265
+        }
+      ],
+      "confidence": [
+        {
+          "model": "rule_confidence",
+          "f1_validasi": null,
+          "ambang": 0.3,
+          "akurasi": 0.7721560574948665,
+          "akurasi_mayoritas": 0.8157700205338809,
+          "precision_macro": 0.628423005610715,
+          "recall_macro": 0.6359186628682711,
+          "f1_macro": 0.6318583588866968,
+          "precision_positif": 0.39010761589403975,
+          "recall_positif": 0.42019616584930897,
+          "f1_positif": 0.40459326035629967,
+          "baris_uji": 24350,
+          "persen_positif": 0.1842299794661191,
+          "auc": 0.6889609936062775
+        }
+      ],
+      "bocor_bersih": [
+        {
+          "model": "CatBoost",
+          "f1_validasi": 0.44492816717457556,
+          "ambang": 0.57,
+          "akurasi": 0.7573148337074066,
+          "akurasi_mayoritas": 0.8119159355233626,
+          "precision_macro": 0.6282432148724701,
+          "recall_macro": 0.651251489302193,
+          "f1_macro": 0.6366385819568945,
+          "precision_positif": 0.38413578108763424,
+          "recall_positif": 0.48123237144716857,
+          "f1_positif": 0.42723682943272656,
+          "baris_uji": 24505,
+          "persen_positif": 0.18808406447663742,
+          "auc": 0.7102466346372366
+        }
+      ],
+      "diagnosis": {
+        "auc_ukuran_nota_lama": 0.6174455591378485,
+        "auc_ukuran_nota_bersih": 0.6007709984739744,
+        "selisih_auc_catboost_lama_vs_terkunci": 0.0
+      }
+    },
+    {
+      "bulan": "2023-11",
+      "catatan": "",
+      "baris_uji": 22372,
+      "bobot_positif": 3.9438725062525446,
+      "bersih": [
+        {
+          "model": "XGBoost",
+          "f1_validasi": 0.44346935790551406,
+          "ambang": 0.55,
+          "akurasi": 0.7551850527445021,
+          "akurasi_mayoritas": 0.8230824244591454,
+          "precision_macro": 0.6265052526779755,
+          "recall_macro": 0.6642410263781435,
+          "f1_macro": 0.637393376139587,
+          "precision_positif": 0.3658838071693449,
+          "recall_positif": 0.5234967155128853,
+          "f1_positif": 0.43072445691716044,
+          "baris_uji": 22372,
+          "persen_positif": 0.17691757554085463,
+          "auc": 0.720992443300468
+        },
+        {
+          "model": "LightGBM",
+          "f1_validasi": 0.4500968366688186,
+          "ambang": 0.51,
+          "akurasi": 0.7187555873413195,
+          "akurasi_mayoritas": 0.8230824244591454,
+          "precision_macro": 0.6156618496195521,
+          "recall_macro": 0.6717639044001332,
+          "f1_macro": 0.6215558533326,
+          "precision_positif": 0.33507631430186546,
+          "recall_positif": 0.5990399191510865,
+          "f1_positif": 0.4297625521116549,
+          "baris_uji": 22372,
+          "persen_positif": 0.17691757554085463,
+          "auc": 0.7263310417579435
+        },
+        {
+          "model": "CatBoost",
+          "f1_validasi": 0.4481019378816034,
+          "ambang": 0.52,
+          "akurasi": 0.7305560522081173,
+          "akurasi_mayoritas": 0.8230824244591454,
+          "precision_macro": 0.6221240010443982,
+          "recall_macro": 0.6770480728654455,
+          "f1_macro": 0.6305418766716218,
+          "precision_positif": 0.34720992028343667,
+          "recall_positif": 0.5942395149065185,
+          "f1_positif": 0.4383153186731271,
+          "baris_uji": 22372,
+          "persen_positif": 0.17691757554085463,
+          "auc": 0.7313140272744342
+        }
+      ],
+      "lama_ulang": [
+        {
+          "model": "CatBoost",
+          "f1_validasi": 0.4602076124567474,
+          "ambang": 0.5,
+          "akurasi": 0.7126765599856965,
+          "akurasi_mayoritas": 0.8230824244591454,
+          "precision_macro": 0.6206222932357148,
+          "recall_macro": 0.6853271943656465,
+          "f1_macro": 0.624227024388909,
+          "precision_positif": 0.33664021164021163,
+          "recall_positif": 0.6430015159171298,
+          "f1_positif": 0.4419169994790762,
+          "baris_uji": 22372,
+          "persen_positif": 0.17691757554085463,
+          "auc": 0.7476080988974435
+        }
+      ],
+      "confidence": [
+        {
+          "model": "rule_confidence",
+          "f1_validasi": null,
+          "ambang": 0.3,
+          "akurasi": 0.7788306812086536,
+          "akurasi_mayoritas": 0.8230824244591454,
+          "precision_macro": 0.6389779606507756,
+          "recall_macro": 0.6596630208588024,
+          "f1_macro": 0.6473012890555526,
+          "precision_positif": 0.3958333333333333,
+          "recall_positif": 0.4752400202122284,
+          "f1_positif": 0.4319173363949483,
+          "baris_uji": 22372,
+          "persen_positif": 0.17691757554085463,
+          "auc": 0.7015616838759839
+        }
+      ],
+      "bocor_bersih": [
+        {
+          "model": "CatBoost",
+          "f1_validasi": 0.45102505694760825,
+          "ambang": 0.51,
+          "akurasi": 0.7171381031613977,
+          "akurasi_mayoritas": 0.8160084070408967,
+          "precision_macro": 0.6225049773970077,
+          "recall_macro": 0.6795903258079151,
+          "f1_macro": 0.6282805377329717,
+          "precision_positif": 0.34886211512717535,
+          "recall_positif": 0.6201808662541647,
+          "f1_positif": 0.4465387251542152,
+          "baris_uji": 22838,
+          "persen_positif": 0.18399159295910325,
+          "auc": 0.7308550472035772
+        }
+      ],
+      "diagnosis": {
+        "auc_ukuran_nota_lama": 0.6169882605195326,
+        "auc_ukuran_nota_bersih": 0.601075493836582,
+        "selisih_auc_catboost_lama_vs_terkunci": 0.0
+      }
+    },
+    {
+      "bulan": "2023-12",
+      "catatan": "Bulan uji terpotong sampai 12 Desember 2023.",
+      "baris_uji": 7905,
+      "bobot_positif": 3.932969647727932,
+      "bersih": [
+        {
+          "model": "XGBoost",
+          "f1_validasi": 0.4497620306716023,
+          "ambang": 0.51,
+          "akurasi": 0.7294117647058823,
+          "akurasi_mayoritas": 0.8115117014547755,
+          "precision_macro": 0.6294276275871369,
+          "recall_macro": 0.6807655086913537,
+          "f1_macro": 0.6381452283822644,
+          "precision_positif": 0.36728016359918203,
+          "recall_positif": 0.6026845637583893,
+          "f1_positif": 0.45641677255400254,
+          "baris_uji": 7905,
+          "persen_positif": 0.18848829854522453,
+          "auc": 0.736207609053864
+        },
+        {
+          "model": "LightGBM",
+          "f1_validasi": 0.44818959842001316,
+          "ambang": 0.51,
+          "akurasi": 0.7335863377609109,
+          "akurasi_mayoritas": 0.8115117014547755,
+          "precision_macro": 0.6337554618192823,
+          "recall_macro": 0.6864291431052431,
+          "f1_macro": 0.6431815496822485,
+          "precision_positif": 0.3735632183908046,
+          "recall_positif": 0.610738255033557,
+          "f1_positif": 0.46357615894039733,
+          "baris_uji": 7905,
+          "persen_positif": 0.18848829854522453,
+          "auc": 0.7435382675880252
+        },
+        {
+          "model": "CatBoost",
+          "f1_validasi": 0.44644750795334043,
+          "ambang": 0.52,
+          "akurasi": 0.7377609108159393,
+          "akurasi_mayoritas": 0.8115117014547755,
+          "precision_macro": 0.6374931621977948,
+          "recall_macro": 0.6908046367835453,
+          "f1_macro": 0.6476280485928606,
+          "precision_positif": 0.3793959453868432,
+          "recall_positif": 0.6154362416107383,
+          "f1_positif": 0.469413872536473,
+          "baris_uji": 7905,
+          "persen_positif": 0.18848829854522453,
+          "auc": 0.746476850083958
+        }
+      ],
+      "lama_ulang": [
+        {
+          "model": "CatBoost",
+          "f1_validasi": 0.4618869936034115,
+          "ambang": 0.52,
+          "akurasi": 0.7449715370018976,
+          "akurasi_mayoritas": 0.8115117014547755,
+          "precision_macro": 0.6435606517334678,
+          "recall_macro": 0.6973083743533142,
+          "f1_macro": 0.6548715526743357,
+          "precision_positif": 0.38930976430976433,
+          "recall_positif": 0.6208053691275168,
+          "f1_positif": 0.47853078116916714,
+          "baris_uji": 7905,
+          "persen_positif": 0.18848829854522453,
+          "auc": 0.7641459038432366
+        }
+      ],
+      "confidence": [
+        {
+          "model": "rule_confidence",
+          "f1_validasi": null,
+          "ambang": 0.3,
+          "akurasi": 0.7731815306767869,
+          "akurasi_mayoritas": 0.8115117014547755,
+          "precision_macro": 0.6509050299593557,
+          "recall_macro": 0.6781063154205484,
+          "f1_macro": 0.6611028419854774,
+          "precision_positif": 0.4189406099518459,
+          "recall_positif": 0.525503355704698,
+          "f1_positif": 0.46621018160166716,
+          "baris_uji": 7905,
+          "persen_positif": 0.18848829854522453,
+          "auc": 0.7107837649803576
+        }
+      ],
+      "bocor_bersih": [
+        {
+          "model": "CatBoost",
+          "f1_validasi": 0.4323696437790397,
+          "ambang": 0.52,
+          "akurasi": 0.7331909010933769,
+          "akurasi_mayoritas": 0.8111097147166018,
+          "precision_macro": 0.6345770164149491,
+          "recall_macro": 0.6880246840272559,
+          "f1_macro": 0.6439261430365544,
+          "precision_positif": 0.37449392712550605,
+          "recall_positif": 0.6154357950765137,
+          "f1_positif": 0.4656430908633274,
+          "baris_uji": 7957,
+          "persen_positif": 0.18889028528339827,
+          "auc": 0.7476809628341705
+        }
+      ],
+      "diagnosis": {
+        "auc_ukuran_nota_lama": 0.6400070618882966,
+        "auc_ukuran_nota_bersih": 0.6242687806995978,
+        "selisih_auc_catboost_lama_vs_terkunci": 0.0
+      }
+    }
+  ],
+  "detik": 204.6
+}
