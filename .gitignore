@@ -4,6 +4,7 @@ __pycache__/
 .ipynb_checkpoints/
 .DS_Store
 catboost_info/
+results/revision/prediksi_*.npz
 data/raw/*
 data/processed/*
 !data/raw/.gitkeep

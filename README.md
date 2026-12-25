@@ -3,7 +3,7 @@
 Bernardo Frederick Kowe and Adi Suryaputra Paramita.  
 Information System for Business, School of Information Technology, Universitas Ciputra Surabaya.
 
-This repository repeats the evaluation in the manuscript. On dunnhumby The Complete Journey, three gradient-boosting classifiers score whether a paired product is on the same receipt as a trigger product. Rules, class weights, and the decision threshold for a test month use only earlier receipts. Five receipt features (basket size, basket value, mean unit price, commodity-group count, and confidence times basket size) exclude the paired product. For April through November on the working calendar, CatBoost reaches a positive-class F1 of 0.432 and an area under the receiver operating characteristic curve of 0.716, against 0.688 for historical rule confidence. Accuracy is 0.736, below the majority accuracy of 0.812. Keeping the paired product inside those five features raises the area to 0.737. That increase is a label leak. The measure is co-presence on a receipt, not an increase in sales.
+This repository repeats the evaluation in the manuscript. On dunnhumby The Complete Journey, three gradient-boosting classifiers score whether a paired product is on the same receipt as a trigger product. Rules, class weights, and the decision threshold for a test month use only earlier receipts. Five receipt features (basket size, basket value, mean unit price, commodity-group count, and confidence times basket size) exclude the paired product. For April through November on the working calendar, CatBoost reaches a positive-class F1 of 0.432 and an area under the receiver operating characteristic curve of 0.716, against 0.688 for historical rule confidence. The area under the precision–recall curve is 0.396 against 0.354. Accuracy is 0.736, below the majority accuracy of 0.812. Keeping the paired product inside those five features raises the area to 0.737. That increase is a label leak. The measure is co-presence on a receipt, not an increase in sales.
 
 ## Working calendar
 
@@ -57,33 +57,52 @@ Run the commands from the repository root. Times below are the `detik` field in 
 | Step | Command | About |
 |---|---|---|
 | Clean | `python scripts/clean_complete_journey.py` | Writes `data/processed/penjualan_bersih.parquet` and refreshes `results/ringkasan_pembersihan.json` and `results/ringkasan_bulanan.csv`. A 20-row sample is written under `data/processed/` and is not tracked. |
-| Earlier specification (Table 4, Earlier rows) | `python scripts/run_journey_experiment.py` | 128.0 seconds. Overwrites `results/hasil_uji.json`. |
+| Earlier specification (Section 3.6) | `python scripts/run_journey_experiment.py` | 128.0 seconds. Overwrites `results/hasil_uji.json`. |
 | Three locked models with the paired product kept | `python scripts/run_journey_ensemble_experiment.py` | 100.0 seconds. Overwrites `results/hasil_uji_3model.json`. |
 | Rule scores, mining leak, and nine-feature refit | `python scripts/run_journey_pembanding.py` | 162.6 seconds. |
 | Confidence threshold on 0.10–0.65 | `python scripts/run_journey_pembanding_confidence.py` | 51.5 seconds. |
 | Main result: paired product removed from the five receipt features | `python scripts/run_journey_fitur_bersih.py` | 204.6 seconds. |
 | One month only, without writing results | `python scripts/run_journey_fitur_bersih.py 2023-06` | Prints June and does not replace the result files. |
-| Figure 1 | `python scripts/make_figure.py` | |
+| Reviewer fits: PR-AUC, confusion matrix, SHAP, ablations, and extra seeds | `python scripts/run_journey_revisi.py months 2023-01 2023-02 2023-03 2023-04 2023-05 2023-06 2023-07 2023-08 2023-09 2023-10 2023-11 2023-12` | Fits several models per month. Writes `skor_*.csv`, `shap_*.csv`, and `prediksi_*.npz` in `results/revision/`. |
+| Calendar anchor moved by 5, 10, 15, and 20 days | `python scripts/run_journey_revisi.py anchor 5 10 15 20` | Fits CatBoost for eight months per shift. Writes `anchor_*.csv`. |
+| Intervals, tests, and summary | `python scripts/statistik_revisi.py` | Does not train a model. Needs the `prediksi_*.npz` files from the reviewer fits. Overwrites `results/revision/ringkasan_revisi.json`. |
+| Numbers stated only in the text | `python scripts/text_checks.py` | Does not train a model. Mines the rules again and overwrites `results/revision/text_checks.json`. |
+| Figures 1 and 2 | `python scripts/make_figure.py` | Does not train a model. |
 | Rank checks | `python scripts/extra_stats.py` | Does not train a model. |
 
 The full twelve-month scripts overwrite the JSON and CSV files in `results/`. Do not run them if you want to keep the files shipped with this repository.
 
+The `prediksi_*.npz` files are not in this repository. They hold features and scores for every test row, which are derived from the dunnhumby receipts. `run_journey_revisi.py` writes them again after you download the source files and run the cleaner.
+
 ## Where each manuscript number is stored
 
-Half-up to three decimals is applied to the mean of the monthly raw values. Table 3 thresholds use two decimals. Slots, agreement, and test-receipt counts do not depend on the classifier.
+Half-up to three decimals is applied to the mean of the monthly raw values. Table 5 uses four decimals for the AUC change, and Table 4 uses two decimals for the threshold. Differences in the text use unrounded scores. Slots, agreement, and chance do not depend on the classifier.
 
-| Manuscript | Script | File | JSON key |
+`R` stands for `results/revision/ringkasan_revisi.json`.
+
+| Manuscript | Script | File | Key or rows |
 |---|---|---|---|
-| Tables 2 and 3, and the locked-month row of Table 6 | `run_journey_fitur_bersih.py` | `results/hasil_fitur_bersih.json` | `rata_rata_april_november.bersih` and `bulanan[].bersih` |
-| Figure 1 | `make_figure.py` | `results/uji_bulanan_fitur_bersih.csv` | rows with `percobaan` = `bersih` |
-| Table 6, confidence only | `run_journey_pembanding_confidence.py` | `results/hasil_pembanding_confidence.json` | `rata_rata_april_november.tampilan` |
-| Table 6, lift only and the nine-feature rows | `run_journey_pembanding.py` | `results/hasil_pembanding.json` | `rule_lift`, `XGBoost_tanpa_nota`, `LightGBM_tanpa_nota`, `CatBoost_tanpa_nota` |
+| Table 2, three classifiers | `run_journey_fitur_bersih.py` | `results/hasil_fitur_bersih.json` | `rata_rata_april_november.bersih` |
+| Table 2, PR-AUC and the confidence row | `run_journey_revisi.py`, `statistik_revisi.py` | `R` and `results/revision/skor_*.csv` | `rata_rata`; macro-F1 of confidence is the mean of `f1_macro` in the CSV rows `utama`, `confidence` |
+| Table 2, majority row | `run_journey_revisi.py` | `results/revision/skor_*.csv` | means of `akurasi_mayoritas` and `persen_positif` |
+| Table 3 | `statistik_revisi.py` | `R` | `confusion_april_november` |
+| Table 4, scores | `run_journey_revisi.py` | `results/revision/skor_*.csv` | `percobaan` = `utama`, `model` = `CatBoost` and `confidence` |
+| Table 4, agreement and chance | `run_journey_pembanding.py` | `results/hasil_pembanding.json` | `bulanan[].alpha.kecocokan` and `alpha_harapan` |
+| Table 5 | `statistik_revisi.py` | `R` | `shap_bagian` and `ablasi` (`tambah:` adds one feature to the other nine, `hapus:` drops one) |
+| Table 6, locked month | `run_journey_fitur_bersih.py` | `results/hasil_fitur_bersih.json` | `rata_rata_april_november.bersih.CatBoost` |
+| Table 6, lift only and nine features | `run_journey_pembanding.py` | `results/hasil_pembanding.json` | `rule_lift`, `XGBoost_tanpa_nota`, `LightGBM_tanpa_nota`, `CatBoost_tanpa_nota` |
+| Table 6, no weekday and weekend | `statistik_revisi.py` | `R` | `ablasi.tanpa_kalender` |
 | Table 6, test month in the mine, paired product excluded | `run_journey_fitur_bersih.py` | `results/hasil_fitur_bersih.json` | `rata_rata_april_november.bocor_bersih` |
 | Table 6, paired product kept | `run_journey_ensemble_experiment.py` | `results/hasil_uji_3model.json` | `rata_rata_april_november.CatBoost` |
 | Table 6, test month in the mine, paired product kept | `run_journey_pembanding.py` | `results/hasil_pembanding.json` | `CatBoost_bocor` |
-| Table 4, Earlier rows | `run_journey_experiment.py` | `results/hasil_uji.json` | `bulanan[].model` for XGBoost, LightGBM, Random Forest, and Regresi Logistik. The `rata_rata_april_november` block stores the XGBoost mean only (`xgboost_akurasi`, `xgboost_f1_positif`, `xgboost_auc`). |
-| Table 4, Final rows | `run_journey_fitur_bersih.py` | `results/hasil_fitur_bersih.json` | same means as Table 2 |
-| Table 5 and the slot columns of Table 3 | `run_journey_ensemble_experiment.py` | `results/hasil_uji_3model.json` | slot fields; the cleaner and the year anchor do not change these counts |
+| Table 7 | `run_journey_ensemble_experiment.py` | `results/hasil_uji_3model.json` | first four entries of `rekomendasi["2023-06"]` |
+| Figure 1 | `make_figure.py` | `results/fig1_temporal_validation.png` | drawn from the working calendar |
+| Figure 2 | `make_figure.py` | `results/fig2_monthly_scores.png` | reads `results/revision/skor_*.csv`, rows `utama` |
+| Gaps, 95% intervals, and Wilcoxon tests | `statistik_revisi.py` | `R` | `uji` |
+| Calendar anchor check | `run_journey_revisi.py`, `statistik_revisi.py` | `results/revision/anchor_*.csv` and `R` | `anchor` |
+| Month order against CatBoost scores | `extra_stats.py` | printed only | Spearman 0.67 and −0.19 |
+| June rule counts and receipt example (Section 2.2), feature correlation and purchase size (Section 3.3) | `text_checks.py` | `results/revision/text_checks.json` | all keys |
+| Earlier specification (Section 3.6) | `run_journey_experiment.py` | `results/hasil_uji.json` | `bulanan[].model`, entry `Regresi Logistik` |
 
 ## Glossary
 
@@ -114,10 +133,23 @@ Indonesian words in the file names and JSON keys:
 - `diagnosis` = the basket-size check stored beside a month
 - `baris` = rows
 - `bobot_positif` = positive class weight
+- `revisi` = revision
+- `skor` = score
+- `prediksi` = prediction
+- `percobaan` = run; `utama` = main run, `tanpa_lima` = without the five receipt features, `tanpa_kalender` = without weekday and weekend
+- `hapus` / `tambah` = drop / add one feature
+- `bagian` = share of the SHAP total
+- `selisih` = difference
+- `menang` = number of months in which CatBoost is ahead
+- `geser_hari` = days by which day 1 is moved
 
 ## Reproducibility
 
 The draw and the 85/15 split use seed 42. Inside `run_journey_fitur_bersih.py`, CatBoost is also refit on the original features, which still contain the paired product. On every month, that refit's area matches `results/hasil_uji_3model.json` with a difference of 0. The drop from 0.737 to 0.716 is the removal of the paired product from the five receipt features, not a new split.
+
+`run_journey_revisi.py` refits the three clean models and stops if any score differs from `results/uji_bulanan_fitur_bersih.csv` by more than 1e-9. The bootstrap in `statistik_revisi.py` resamples whole receipts 1,000 times with a fixed seed.
+
+An earlier specification had been scored on the same test months before the final one was fixed. The final scores are therefore not from a test year that was never seen.
 
 The cleaned receipt features still use the other lines on the finished receipt. They are not the features a checkout screen would compute from items scanned so far.
 
@@ -131,6 +163,7 @@ receipt-copurchase-gradient-boosting/
 ├── scripts/
 ├── notebooks/walkthrough.ipynb
 ├── results/
+│   └── revision/     reviewer fits, tests, and text numbers
 └── data/
     ├── raw/          transaction_data.csv and product.csv, not tracked
     └── processed/    penjualan_bersih.parquet, not tracked

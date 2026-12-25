@@ -1,0 +1,57 @@
+{
+  "june_rules": {
+    "rules": 200,
+    "different_triggers": 127,
+    "same_commodity_group": 78
+  },
+  "june_receipt_example": [
+    {
+      "rule_confidence": 0.105,
+      "label": 1,
+      "full_receipt": {
+        "basket_size": 6.0,
+        "basket_value": 20.95,
+        "mean_unit_price": 2.275,
+        "group_count": 6.0,
+        "confidence_x_size": 0.631
+      },
+      "paired_product_excluded": {
+        "basket_size": 5.0,
+        "basket_value": 18.31,
+        "mean_unit_price": 2.472,
+        "group_count": 5.0,
+        "confidence_x_size": 0.526
+      }
+    },
+    {
+      "rule_confidence": 0.303,
+      "label": 0,
+      "full_receipt": {
+        "basket_size": 6.0,
+        "basket_value": 20.95,
+        "mean_unit_price": 2.275,
+        "group_count": 6.0,
+        "confidence_x_size": 1.816
+      },
+      "paired_product_excluded": {
+        "basket_size": 6.0,
+        "basket_value": 20.95,
+        "mean_unit_price": 2.275,
+        "group_count": 6.0,
+        "confidence_x_size": 1.816
+      }
+    }
+  ],
+  "spearman_april_november_mean": {
+    "size_vs_value": 0.937,
+    "size_vs_group_count": 0.975,
+    "value_vs_group_count": 0.923
+  },
+  "co_purchase_rate_by_size_fifth": [
+    0.12,
+    0.156,
+    0.192,
+    0.218,
+    0.262
+  ]
+}
